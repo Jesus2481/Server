@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f766e">
+<title>Чат по коду</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="home" class="view">
+    <div class="home-box">
+      <h1>Чат по коду</h1>
+      <p class="sub">Создайте сессию и отправьте код другу — или введите чужой.</p>
+      <label class="field">Ваше имя
+        <input id="name" maxlength="24" autocomplete="nickname" enterkeyhint="done">
+      </label>
+      <button id="btnCreate" class="btn primary" type="button">Создать сессию</button>
+      <div class="or">или</div>
+      <form id="joinForm" autocomplete="off">
+        <input id="codeInput" maxlength="6" placeholder="КОД" autocapitalize="characters"
+               autocorrect="off" spellcheck="false" aria-label="Код сессии" enterkeyhint="go">
+        <button class="btn" type="submit">Войти по коду</button>
+      </form>
+      <p id="homeError" class="error" role="alert"></p>
+      <p class="status"><span class="dot" id="homeDot"></span><span id="homeConn"></span></p>
+    </div>
+  </section>
+
+  <section id="chat" class="view" hidden>
+    <header>
+      <button id="btnCode" class="code-chip" type="button" aria-label="Скопировать код">
+        <b id="codeText"></b><small>копировать</small>
+      </button>
+      <div class="meta">
+        <div><span class="dot" id="dot"></span><span id="connText"></span></div>
+        <div id="members" class="muted"></div>
+      </div>
+      <button id="btnMenu" class="icon" type="button" aria-label="Меню">⋮</button>
+    </header>
+    <main id="list" aria-live="polite"></main>
+    <form id="sendForm">
+      <textarea id="text" rows="1" maxlength="2000" placeholder="Сообщение" enterkeyhint="send"></textarea>
+      <button id="btnSend" class="send" type="submit" aria-label="Отправить">➤</button>
+    </form>
+  </section>
+</div>
+
+<dialog id="sheet">
+  <button class="btn" id="mQr" type="button">QR-код и ссылка</button>
+  <button class="btn" id="mClear" type="button" hidden>Очистить сообщения</button>
+  <button class="btn danger" id="mClose" type="button" hidden>Закрыть сессию для всех</button>
+  <button class="btn" id="mLeave" type="button">Выйти из сессии</button>
+  <button class="btn ghost" id="mCancel" type="button">Отмена</button>
+</dialog>
+
+<dialog id="qrDlg">
+  <img id="qrImg" alt="QR-код для входа" width="220" height="220">
+  <p id="qrLink" class="link"></p>
+  <p id="qrWarn" class="error" hidden>Вы открыли сайт как localhost — телефон по этой ссылке не зайдёт. Откройте сайт по IP компьютера.</p>
+  <button class="btn primary" id="qrCopy" type="button">Копировать ссылку</button>
+  <button class="btn" id="qrShare" type="button" hidden>Поделиться…</button>
+  <button class="btn ghost" id="qrClose" type="button">Закрыть</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
